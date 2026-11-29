@@ -17,8 +17,6 @@
     "cursor-claude-opus-5-5-xhigh": "openai/claude-opus-5-5-xhigh",
     "cursor-claude-opus-5-5": "openai/claude-opus-5-5-high",
     "kimi-k3-high": "openai/kimi-k3-high",
-    "gpt-6-sol": "openai/gpt-6-sol",
-    "6.1-sol": "openai/gpt-6-sol",
     "fara1.5": "openai/Fara1.5-27B-Q4_K_M.gguf",
     "qwen3.8-flash-next": "openai/qwen3.8-flash-next",
     "qwen3.8-uncensored": "openai/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf",
@@ -152,11 +150,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-11-29T09:01:58.889302+00:00",
-  "codex_models": [
-    "gpt-6-sol",
-    "6.1-sol"
-  ],
+  "updated_at": "2026-11-29T09:46:40.267857+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
