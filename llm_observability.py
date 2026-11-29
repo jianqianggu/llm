@@ -102,13 +102,6 @@ SERVICES = [
         "role": "service",
     },
     {
-        "name": "antigravity-proxy",
-        "url": "http://127.0.0.1:8766/v1/models",
-        "auth": None,
-        "port": 8766,
-        "role": "service",
-    },
-    {
         "name": "Whisper Server",
         "url": "http://127.0.0.1:8001/healthz",
         "auth": None,
@@ -329,7 +322,7 @@ def poll_once() -> Dict[str, Any]:
                     detail = f"standby ({active_state}/{sub_state})"
                     record_ok = True
 
-        else:  # Standard external / local service (Ollama, cursor, antigravity, whisper, unsloth)
+        else:  # Standard external / local service (Ollama, cursor, whisper, unsloth)
             if http_ok:
                 state = "ok"
                 record_ok = True

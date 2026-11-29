@@ -34,7 +34,6 @@
         .tag-cursor{color:#a855f7;font-weight:600}
         .tag-local{color:#22c55e;font-weight:600}
         .tag-audio{color:#f59e0b;font-weight:600}
-        .tag-antigravity{color:#ef4444;font-weight:600}
         .copy-btn{background:#1e293b;border:1px solid #334155;color:#94a3b8;padding:0.1rem 0.4rem;font-size:0.68rem;border-radius:0.25rem;cursor:pointer;position:absolute;top:0.4rem;right:0.4rem}
         .copy-btn:hover{color:#f8fafc}
         .arch{background:#0f172a;border:1px solid var(--border);padding:0.6rem 0.9rem;border-radius:0.4rem;margin-bottom:0.4rem;font-size:0.8rem}
@@ -238,17 +237,6 @@
             <div class="model-item"><strong id="m-sol61">6.1-sol</strong><span>6.1 Sol Alias (xhigh thinking) <span class="tag tag-cursor">codex</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">resets 1:59 AM</span></span><button class="copy-btn" onclick="copyModel('6.1-sol')">Copy</button></div>
         </div>
 
-        <h3>Antigravity / Gemini &amp; Opus</h3>
-        <p style="color:var(--muted);font-size:0.75rem;margin-bottom:0.5rem">
-            Qualification (UTC 2026-10-17): Gemini 3 Flash returned '391 blue'. Opus 5.5 returned '391' non-streaming and 'Paris' over LAN SSE through LiteLLM, both with <code>finish_reason: stop</code>. Provider throttling and an initial <code>content_filter</code> response were observed; these are dated checks, not a continuous availability guarantee.
-        </p>
-        <div class="model-list">
-            <div class="model-item"><strong id="m-gemini">antigravity-gemini-3-flash</strong><span>Gemini 3 Flash (canonical • verified UTC 2026-10-17, 0.80s) <span class="tag tag-antigravity">antigravity</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-10-17</span></span><button class="copy-btn" onclick="copyModel('antigravity-gemini-3-flash')">Copy</button></div>
-            <div class="model-item"><strong id="m-opus">antigravity-claude-opus-5-5-high</strong><span>Claude Opus 5.5 High <span class="tag tag-antigravity">antigravity</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-10-17</span></span><button class="copy-btn" onclick="copyModel('antigravity-claude-opus-5-5-high')">Copy</button></div>
-            <div class="model-item"><strong id="m-gemini38">antigravity-gemini-3.8-flash</strong><span>Gemini 3.8 Flash (xhigh thinking • verified live 2026-10-18, 1.88s) <span class="tag tag-antigravity">antigravity</span><span class="tag" style="background:#14532d;color:#86efac">verified live</span></span><button class="copy-btn" onclick="copyModel('antigravity-gemini-3.8-flash')">Copy</button></div>
-            <div class="model-item"><strong id="m-gemini38alias">gemini-3.8-flash</strong><span>Gemini 3.8 Flash Alias (xhigh thinking) <span class="tag tag-antigravity">antigravity</span><span class="tag" style="background:#14532d;color:#86efac">verified live</span></span><button class="copy-btn" onclick="copyModel('gemini-3.8-flash')">Copy</button></div>
-        </div>
-
         <h3>Whisper Audio</h3>
         <div class="model-list">
             <div class="model-item"><strong id="m-w1">whisper-1</strong><span>OpenAI alias <span class="tag tag-audio">audio</span></span><button class="copy-btn" onclick="copyModel('whisper-1')">Copy</button></div>
@@ -284,11 +272,8 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
             <p style="color:var(--muted);margin-bottom:0.4rem">
                 • <strong>Streaming Support:</strong> Public Cloudflare Quick Tunnels do not support SSE streaming; web chat requests execute with <code>stream: false</code> (bounded to 512 tokens). Full native SSE streaming is supported directly on LAN (<code>192.168.0.12:8000</code>) and Tailscale (<code>100.64.91.97:8000</code>) routes.
             </p>
-            <p style="color:var(--muted);margin-bottom:0.4rem">
-                • <strong>Context Scaling &amp; PCIe 4.0 Upgrade:</strong> Qwen3.8-Flash-Next natively supports 256K (262,144) context. It is currently deployed at 128K (131,072) to maximize decode speed (56.1 tok/s) and preserve VRAM expert cache slots on the current PCIe 3.0 host. A prepared 256K configuration is verified and documented in <code>/mnt/fast_models/strata/UPGRADE-PCIE4-256K.md</code> for cutover when upgrading to PCIe 4.0.
-            </p>
             <p style="color:var(--muted)">
-                • <strong>Opus 5.5:</strong> <code>antigravity-claude-opus-5-5-high</code> maps to exact upstream <code>claude-opus-5-5-high</code>; the retired 4.6 route has no alias. The existing <code>top_p</code> drop rule is retained. The bridge runs its locked local package directly with Bun; <code>patchedDependencies</code> preserves the native tier ID and configured port across reinstalls, without waiting for a quota-cache refresh.
+                • <strong>Context Scaling &amp; PCIe 4.0 Upgrade:</strong> Qwen3.8-Flash-Next natively supports 256K (262,144) context. It is currently deployed at 128K (131,072) to maximize decode speed (56.1 tok/s) and preserve VRAM expert cache slots on the current PCIe 3.0 host. A prepared 256K configuration is verified and documented in <code>/mnt/fast_models/strata/UPGRADE-PCIE4-256K.md</code> for cutover when upgrading to PCIe 4.0.
             </p>
         </div>
     </div>
@@ -311,7 +296,6 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
         <div class="arch"><strong>llama-backend &amp; proxy (ports 8080/8081)</strong>Standalone llama.cpp (ROCm / HIP) for local GGUF models (Fara 1.5, Qwen 3.8/3.6)</div>
         <div class="arch"><strong>Ollama (port 11434)</strong>Embeddings only (<code>bge-small-en-v1.5-f16</code>)</div>
         <div class="arch"><strong>cursor-api-proxy (port 8765)</strong>Cursor CLI → OpenAI-compatible API bridge (Grok, Composer, Luna, Sol, GLM, Kimi)</div>
-        <div class="arch"><strong>antigravity-proxy (port 8766)</strong>Google Antigravity (cloudcode-pa) → OpenAI-compatible API bridge (Gemini 3 Flash, Claude Opus 5.5 via persistent bridge patch)</div>
         <div class="arch"><strong>Whisper Server (port 8001)</strong>Faster-Whisper large-v3-turbo + medium</div>
     </div>
 
