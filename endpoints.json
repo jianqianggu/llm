@@ -19,10 +19,6 @@
     "kimi-k3-high": "openai/kimi-k3-high",
     "gpt-6-sol": "openai/gpt-6-sol",
     "6.1-sol": "openai/gpt-6-sol",
-    "antigravity-gemini-3.8-flash": "openai/antigravity-gemini-3.8-flash",
-    "gemini-3.8-flash": "openai/antigravity-gemini-3.8-flash",
-    "antigravity-gemini-3-flash": "openai/antigravity-gemini-3-flash",
-    "antigravity-claude-opus-5-5-high": "openai/antigravity-claude-opus-5-5-high",
     "fara1.5": "openai/Fara1.5-27B-Q4_K_M.gguf",
     "qwen3.8-flash-next": "openai/qwen3.8-flash-next",
     "qwen3.8-uncensored": "openai/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf",
@@ -88,11 +84,6 @@
       "service": "cursor-api-proxy.service",
       "port": 8765,
       "backend": "Cursor CLI (api2.cursor.sh)"
-    },
-    "antigravity_proxy": {
-      "service": "antigravity-proxy.service",
-      "port": 8766,
-      "backend": "Google Antigravity (cloudcode-pa.googleapis.com)"
     }
   },
   "benchmarks": {
@@ -161,13 +152,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "antigravity_models": [
-    "antigravity-gemini-3.8-flash",
-    "gemini-3.8-flash",
-    "antigravity-gemini-3-flash",
-    "antigravity-claude-opus-5-5-high"
-  ],
-  "updated_at": "2026-11-09T10:05:40.986548+00:00",
+  "updated_at": "2026-11-29T09:01:58.889302+00:00",
   "codex_models": [
     "gpt-6-sol",
     "6.1-sol"
