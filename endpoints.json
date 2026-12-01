@@ -145,13 +145,14 @@
   },
   "vision_models": [
     "fara1.5",
-    "qwen3.8-uncensored"
+    "qwen3.8-uncensored",
+    "inkling-2-mini-uncensored"
   ],
   "audio_models": [
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-12-01T00:30:03.427175+00:00",
+  "updated_at": "2026-12-01T00:34:15.373061+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
