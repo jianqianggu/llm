@@ -6,8 +6,8 @@
   },
   "unsloth_studio_url": "https://polyester-jill-core-corners.trycloudflare.com",
   "models": {
-    "grok-4.7-xhigh": "openai/cursor-grok-4.7-xhigh",
-    "grok-4.7": "openai/cursor-grok-4.7-xhigh",
+    "grok-4.7-xhigh": "openai/grok-4.7-xhigh",
+    "grok-4.7": "openai/grok-4.7-xhigh",
     "composer2.5": "openai/composer-2.5",
     "gpt-5.6-luna-xhigh": "openai/gpt-5.6-luna-xhigh",
     "gpt-5.6-sol-xhigh": "openai/gpt-5.6-sol-xhigh",
@@ -20,6 +20,7 @@
     "fara1.5": "openai/Fara1.5-27B-Q4_K_M.gguf",
     "qwen3.8-flash-next": "openai/qwen3.8-flash-next",
     "qwen3.8-uncensored": "openai/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf",
+    "inkling-2-mini-uncensored": "openai/Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf",
     "qwen3.6-35b": "openai/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
     "qwen3.8-27b": "openai/Qwen3.8-27B-Q4_K_M.gguf",
     "qwen3.5-4b": "openai/Qwen3.5-4B-UD-Q4_K_XL.gguf",
@@ -150,7 +151,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-11-29T09:46:40.267857+00:00",
+  "updated_at": "2026-12-01T00:30:03.427175+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
