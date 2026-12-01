@@ -142,7 +142,7 @@
         <!-- Verified Benchmarks Table -->
         <h3>Verified Benchmarks (Local Chat Models)</h3>
         <p style="color:var(--muted);font-size:0.75rem;margin-bottom:0.5rem">
-            Qualification gate: strictly &gt;20 generated tokens/second. Qualification date: 2026-10-17 (factual static qualification run on RX 7900 XTX). Switch-ready measures managed backend activation time from cold stop. All 6 local chat models qualified.
+            Qualification gate: strictly &gt;20 generated tokens/second (factual static runs on RX 7900 XTX; Inkling 2 Mini verified 2026-12-01 on llama.cpp b12858). Switch-ready measures managed backend activation time from cold stop. All 7 local chat models qualified.
         </p>
         <div style="overflow-x:auto">
             <table class="bench-table">
@@ -179,6 +179,14 @@
                         <td style="color:#22c55e;font-weight:600">56.10 tok/s</td>
                         <td>1115.20 tok/s (4.2K-tok)†</td>
                         <td>72.05 s</td>
+                        <td><span class="badge badge-live">Qualified</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--accent)">inkling-2-mini-uncensored</td>
+                        <td>26.4B MoE Vision (llama.cpp b12858)</td>
+                        <td style="color:#22c55e;font-weight:600">50.22 tok/s</td>
+                        <td>260.13 tok/s (65-tok)</td>
+                        <td>20.0 s</td>
                         <td><span class="badge badge-live">Qualified</span></td>
                     </tr>
                     <tr>
@@ -220,18 +228,18 @@
 
         <h3>Cursor / Advanced Models</h3>
         <p style="color:var(--muted);font-size:0.75rem;margin-bottom:0.5rem">
-            Cursor CLI bridge routes configured. Status as of qualification: HTTP 500 / ActionRequiredError (monthly usage limit reached; resets 2026-10-22). Routes preserved in gateway.
+            Cursor CLI bridge routes (port 8765). Re-authenticated 2026-12-01 (Cursor Pro); live completions verified via LiteLLM on <code>grok-4.7-xhigh</code>, <code>composer2.5</code>, <code>glm-5.3</code>, and <code>glm-5.3-flash</code>.
         </p>
         <div class="model-list">
-            <div class="model-item"><strong id="m-grok">grok-4.7-xhigh</strong><span>Grok 4.7 xHigh <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('grok-4.7-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-composer">composer2.5</strong><span>Composer 2.5 <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('composer2.5')">Copy</button></div>
-            <div class="model-item"><strong id="m-luna">gpt-5.6-luna-xhigh</strong><span>GPT 5.6 Luna <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('gpt-5.6-luna-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-sol">gpt-5.6-sol-xhigh</strong><span>GPT 5.6 Sol <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('gpt-5.6-sol-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-glm53">glm-5.3</strong><span>GLM 5.3 Normal (native glm-5p3) <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('glm-5.3')">Copy</button></div>
-            <div class="model-item"><strong id="m-glm53flash">glm-5.3-flash</strong><span>GLM 5.3 Flash (native glm-5p3-flash) <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('glm-5.3-flash')">Copy</button></div>
-            <div class="model-item"><strong id="m-glm">glm-5.2-max</strong><span>GLM 5.2 Max <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('glm-5.2-max')">Copy</button></div>
-            <div class="model-item"><strong id="m-cursor-opus">cursor-claude-opus-5-5-xhigh</strong><span>Claude Opus 5.5 xHigh <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('cursor-claude-opus-5-5-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-kimi">kimi-k3-high</strong><span>Kimi K3 High <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#7f1d1d;color:#fca5a5">usage limit reached</span></span><button class="copy-btn" onclick="copyModel('kimi-k3-high')">Copy</button></div>
+            <div class="model-item"><strong id="m-grok">grok-4.7-xhigh</strong><span>Grok 4.7 xHigh <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('grok-4.7-xhigh')">Copy</button></div>
+            <div class="model-item"><strong id="m-composer">composer2.5</strong><span>Composer 2.5 <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('composer2.5')">Copy</button></div>
+            <div class="model-item"><strong id="m-luna">gpt-5.6-luna-xhigh</strong><span>GPT 5.6 Luna <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('gpt-5.6-luna-xhigh')">Copy</button></div>
+            <div class="model-item"><strong id="m-sol">gpt-5.6-sol-xhigh</strong><span>GPT 5.6 Sol <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('gpt-5.6-sol-xhigh')">Copy</button></div>
+            <div class="model-item"><strong id="m-glm53">glm-5.3</strong><span>GLM 5.3 Normal (native glm-5p3) <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('glm-5.3')">Copy</button></div>
+            <div class="model-item"><strong id="m-glm53flash">glm-5.3-flash</strong><span>GLM 5.3 Flash (native glm-5p3-flash) <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('glm-5.3-flash')">Copy</button></div>
+            <div class="model-item"><strong id="m-glm">glm-5.2-max</strong><span>GLM 5.2 Max <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('glm-5.2-max')">Copy</button></div>
+            <div class="model-item"><strong id="m-cursor-opus">cursor-claude-opus-5-5-xhigh</strong><span>Claude Opus 5.5 xHigh <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('cursor-claude-opus-5-5-xhigh')">Copy</button></div>
+            <div class="model-item"><strong id="m-kimi">kimi-k3-high</strong><span>Kimi K3 High <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('kimi-k3-high')">Copy</button></div>
         </div>
 
         <h3>Whisper Audio</h3>
