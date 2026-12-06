@@ -151,6 +151,15 @@
       "quant": "IQ3_S",
       "backend": "Strata 0.1.40.3 HIP ROCm 7.2.1 gfx1100",
       "measured_at": "2026-10-17T11:01:17.016633+00:00"
+    },
+    "qwen4-35b": {
+      "decode_tok_s": 71.15,
+      "prefill_4k_tok_s": 3083.1,
+      "cold_load_s": 10.6,
+      "context_tokens": 131072,
+      "quant": "UD-IQ4_XS (engram IQ4_NL, lazy-read from NVMe)",
+      "backend": "llama.cpp-b13024 ROCm/HIP",
+      "measured_at": "2026-12-06T05:00:00+00:00"
     }
   },
   "vision_models": [
@@ -163,7 +172,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-12-06T04:56:03.424675+00:00",
+  "updated_at": "2026-12-06T04:57:46.493205+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
