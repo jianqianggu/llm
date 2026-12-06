@@ -62,8 +62,9 @@
         "alias": "qwen4-35b",
         "model": "Qwen4-35B-A3B UD-IQ4_XS (unsloth)",
         "llama_cpp": "b13024 ROCm",
-        "context_window": 131072,
+        "context_window": 262144,
         "kv_cache": "q8_0",
+        "vision_projector": "CPU (--no-mmproj-offload, frees VRAM for 256K KV)",
         "engram_table": "per_layer_token_embd IQ4_NL, 11.5 GB, lazy-read from NVMe SSD (--lazy-mode on)"
       }
     },
@@ -156,10 +157,12 @@
       "decode_tok_s": 71.15,
       "prefill_4k_tok_s": 3083.1,
       "cold_load_s": 10.6,
-      "context_tokens": 131072,
+      "context_tokens": 262144,
       "quant": "UD-IQ4_XS (engram IQ4_NL, lazy-read from NVMe)",
       "backend": "llama.cpp-b13024 ROCm/HIP",
-      "measured_at": "2026-12-06T05:00:00+00:00"
+      "measured_at": "2026-12-06T05:00:00+00:00",
+      "prefill_tok_s": 1018.4,
+      "ttft_s": 246.9
     }
   },
   "vision_models": [
@@ -172,7 +175,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-12-06T04:57:46.493205+00:00",
+  "updated_at": "2026-12-06T05:06:16.439082+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
