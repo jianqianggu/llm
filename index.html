@@ -65,11 +65,11 @@
             <button class="btn" onclick="copyText('llm-text')">Copy</button>
         </div>
 
-        <!-- Inline Chat Panel for qwen3.8-flash-next -->
+        <!-- Inline Chat Panel for qwen4-35b (standby model) -->
         <div style="background:#0b1120;border:1px solid #1e293b;border-radius:0.5rem;padding:1.25rem;margin:1rem 0">
-            <h2 style="font-size:1.05rem;margin-bottom:0.4rem">Test Chat <span class="badge" style="background:rgba(56,189,248,.15);color:var(--accent);border:1px solid var(--accent)">qwen3.8-flash-next</span></h2>
+            <h2 style="font-size:1.05rem;margin-bottom:0.4rem">Test Chat <span class="badge" style="background:rgba(56,189,248,.15);color:var(--accent);border:1px solid var(--accent)">qwen4-35b</span></h2>
             <p style="color:var(--muted);font-size:0.8rem;margin-bottom:0.75rem;line-height:1.4">
-                Interactive web test for the canonical local model (Strata HIP • IQ3_S • 128K context).
+                Interactive web test for the standby local model (Qwen4-35B-A3B • UD-IQ4_XS • llama.cpp b13024 • 128K context • engram table lazy-read from NVMe).
                 API key is kept strictly in browser session memory and never persisted to localStorage or external trackers.
                 Retrieve your existing key from <code>~/.config/litellm/config.yaml</code> or server environment.
             </p>
@@ -98,8 +98,13 @@
         <h3>Local 7900 XTX Models</h3>
         <div class="model-list">
             <div class="model-item">
+                <strong id="m-qwen4">qwen4-35b</strong>
+                <span>Qwen4 35B MoE (3B active) + 20.5B engram • UD-IQ4_XS • 128K context (131072) • engram table on SSD <span class="tag tag-vision">vision</span> <span class="tag tag-local">llama.cpp b13024</span><span class="tag" style="background:#0c4a6e;color:#7dd3fc">standby</span><span class="tag" style="background:#1e293b;color:#94a3b8">benchmark pending</span></span>
+                <button class="copy-btn" onclick="copyModel('qwen4-35b')">Copy</button>
+            </div>
+            <div class="model-item">
                 <strong id="m-qflash">qwen3.8-flash-next</strong>
-                <span>IQ3_S • 128K context (131072) • 56.1 tok/s decode • 1115.2 tok/s prefill <span class="tag tag-local">strata</span><span class="tag" style="background:#14532d;color:#86efac">qualified 56.1 tok/s</span></span>
+                <span>IQ3_S • 128K context (131072) • 56.1 tok/s decode • 1115.2 tok/s prefill <span class="tag tag-local">strata</span><span class="tag" style="background:#422006;color:#fcd34d">paused</span><span class="tag" style="background:#14532d;color:#86efac">qualified 56.1 tok/s</span></span>
                 <button class="copy-btn" onclick="copyModel('qwen3.8-flash-next')">Copy</button>
             </div>
             <div class="model-item">
@@ -142,7 +147,7 @@
         <!-- Verified Benchmarks Table -->
         <h3>Verified Benchmarks (Local Chat Models)</h3>
         <p style="color:var(--muted);font-size:0.75rem;margin-bottom:0.5rem">
-            Qualification gate: strictly &gt;20 generated tokens/second (factual static runs on RX 7900 XTX; Inkling 2 Mini verified 2026-12-01 on llama.cpp b12858). Switch-ready measures managed backend activation time from cold stop. All 7 local chat models qualified.
+            Qualification gate: strictly &gt;20 generated tokens/second (factual static runs on RX 7900 XTX; Inkling 2 Mini verified 2026-12-01 on llama.cpp b12858). Switch-ready measures managed backend activation time from cold stop. All 7 previously benchmarked local chat models qualified; qwen4-35b (added 2026-12-06) is pending its first benchmark run. Strata (qwen3.8-flash-next) is paused while host RAM is reserved for the SPT server.
         </p>
         <div style="overflow-x:auto">
             <table class="bench-table">
@@ -157,6 +162,14 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <tr>
+                        <td style="color:var(--accent)">qwen4-35b</td>
+                        <td>35B MoE + engram on SSD (llama.cpp b13024)</td>
+                        <td>&mdash;</td>
+                        <td>&mdash;</td>
+                        <td>&mdash;</td>
+                        <td><span class="badge badge-unk">Pending</span></td>
+                    </tr>
                     <tr>
                         <td style="color:var(--accent)">qwen3.5-4b</td>
                         <td>4B Dense (llama.cpp)</td>
@@ -179,7 +192,7 @@
                         <td style="color:#22c55e;font-weight:600">56.10 tok/s</td>
                         <td>1115.20 tok/s (4.2K-tok)†</td>
                         <td>72.05 s</td>
-                        <td><span class="badge badge-live">Qualified</span></td>
+                        <td><span class="badge badge-live">Qualified</span> <span class="badge badge-unk">Paused</span></td>
                     </tr>
                     <tr>
                         <td style="color:var(--accent)">inkling-2-mini-uncensored</td>
@@ -277,8 +290,14 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
             <p style="color:var(--muted);margin-bottom:0.4rem">
                 • <strong>Streaming Support:</strong> Public Cloudflare Quick Tunnels do not support SSE streaming; web chat requests execute with <code>stream: false</code> (bounded to 512 tokens). Full native SSE streaming is supported directly on LAN (<code>192.168.0.12:8000</code>) and Tailscale (<code>100.64.91.97:8000</code>) routes.
             </p>
+            <p style="color:var(--muted);margin-bottom:0.4rem">
+                • <strong>Standby Model:</strong> <code>qwen4-35b</code> (Qwen4-35B-A3B UD-IQ4_XS on llama.cpp b13024) is the default resident model and starts with the host. It replaces Strata <code>qwen3.8-flash-next</code>, which is paused because host RAM is reserved for the SPT server; Strata requests return HTTP 503 until it is re-enabled.
+            </p>
+            <p style="color:var(--muted);margin-bottom:0.4rem">
+                • <strong>Engram SSD Offload:</strong> Qwen4's 20.5B-parameter per-layer n-gram (engram) table (<code>per_layer_token_embd</code>, IQ4_NL, 11.5 GB) is kept on the NVMe SSD and read lazily (<code>--lazy-mode on</code>): only the rows a prompt hashes to are paged in, as reclaimable page cache, so the table uses no VRAM and no pinned system RAM.
+            </p>
             <p style="color:var(--muted)">
-                • <strong>Context Scaling &amp; PCIe 4.0 Upgrade:</strong> Qwen3.8-Flash-Next natively supports 256K (262,144) context. It is currently deployed at 128K (131,072) to maximize decode speed (56.1 tok/s) and preserve VRAM expert cache slots on the current PCIe 3.0 host. A prepared 256K configuration is verified and documented in <code>/mnt/fast_models/strata/UPGRADE-PCIE4-256K.md</code> for cutover when upgrading to PCIe 4.0.
+                • <strong>Context Scaling &amp; PCIe 4.0 Upgrade (Strata, paused):</strong> Qwen3.8-Flash-Next natively supports 256K (262,144) context. It is currently deployed at 128K (131,072) to maximize decode speed (56.1 tok/s) and preserve VRAM expert cache slots on the current PCIe 3.0 host. A prepared 256K configuration is verified and documented in <code>/mnt/fast_models/strata/UPGRADE-PCIE4-256K.md</code> for cutover when upgrading to PCIe 4.0.
             </p>
         </div>
     </div>
@@ -297,8 +316,8 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
     <div class="card">
         <h2>Architecture</h2>
         <div class="arch"><strong>LiteLLM Proxy (port 8000)</strong>Auth via <code>master_key</code> • Anthropic + OpenAI endpoints • Routes to local and cloud backends</div>
-        <div class="arch"><strong>Strata Server (port 8090)</strong><code>qwen3.8-flash-next</code> IQ3_S (128K context: 131072 tokens) via ROCm 7.2.1 / HIP (gfx1100)</div>
-        <div class="arch"><strong>llama-backend &amp; proxy (ports 8080/8081)</strong>Standalone llama.cpp (ROCm / HIP) for local GGUF models (Fara 1.5, Qwen 3.8/3.6)</div>
+        <div class="arch"><strong>Strata Server (port 8090) — paused</strong><code>qwen3.8-flash-next</code> IQ3_S (128K context: 131072 tokens) via ROCm 7.2.1 / HIP (gfx1100); paused while host RAM is reserved for the SPT server</div>
+        <div class="arch"><strong>llama-backend &amp; proxy (ports 8080/8081)</strong>Standalone llama.cpp (ROCm / HIP) for local GGUF models; standby <code>qwen4-35b</code> on b13024 with engram table lazy-read from NVMe (Qwen 4/3.8/3.6, Inkling 2 Mini, Fara 1.5)</div>
         <div class="arch"><strong>Ollama (port 11434)</strong>Embeddings only (<code>bge-small-en-v1.5-f16</code>)</div>
         <div class="arch"><strong>cursor-api-proxy (port 8765)</strong>Cursor CLI → OpenAI-compatible API bridge (Grok, Composer, Luna, Sol, GLM, Kimi)</div>
         <div class="arch"><strong>Whisper Server (port 8001)</strong>Faster-Whisper large-v3-turbo + medium</div>
@@ -485,7 +504,7 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
 
       errorEl.style.display = 'none';
       errorEl.textContent = '';
-      outputEl.textContent = 'Sending request to qwen3.8-flash-next...';
+      outputEl.textContent = 'Sending request to qwen4-35b...';
       statusEl.textContent = 'Pending...';
       usageEl.textContent = '';
 
@@ -516,7 +535,7 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
             'Authorization': 'Bearer ' + apiKey
           },
           body: JSON.stringify({
-            model: 'qwen3.8-flash-next',
+            model: 'qwen4-35b',
             messages: [{ role: 'user', content: prompt }],
             stream: false,
             max_tokens: 512,
