@@ -17,6 +17,7 @@
     "cursor-claude-opus-5-5-xhigh": "openai/claude-opus-5-5-xhigh",
     "cursor-claude-opus-5-5": "openai/claude-opus-5-5-high",
     "kimi-k3-high": "openai/kimi-k3-high",
+    "qwen4-35b": "openai/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
     "fara1.5": "openai/Fara1.5-27B-Q4_K_M.gguf",
     "qwen3.8-flash-next": "openai/qwen3.8-flash-next",
     "qwen3.8-uncensored": "openai/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf",
@@ -47,7 +48,8 @@
       "backend": "HIP (ROCm 7.2.1 / gfx1100)",
       "model": "Qwen3.8-Flash-Next-GSQ-RCO-GGUF (IQ3_S)",
       "context_window": 131072,
-      "kv_cache": "int8"
+      "kv_cache": "int8",
+      "status": "paused (host RAM reserved for the SPT server; boot standby moved to llama.cpp)"
     },
     "llama_cpp": {
       "service": "llama-backend.service",
@@ -55,7 +57,15 @@
       "port": 8081,
       "proxy_port": 8080,
       "backend": "llama.cpp standalone (ROCm / HIP gfx1100)",
-      "models_dir": "/mnt/fast_models/unsloth"
+      "models_dir": "/mnt/fast_models/unsloth",
+      "standby_model": {
+        "alias": "qwen4-35b",
+        "model": "Qwen4-35B-A3B UD-IQ4_XS (unsloth)",
+        "llama_cpp": "b13024 ROCm",
+        "context_window": 131072,
+        "kv_cache": "q8_0",
+        "engram_table": "per_layer_token_embd IQ4_NL, 11.5 GB, lazy-read from NVMe SSD (--lazy-mode on)"
+      }
     },
     "ollama": {
       "service": "ollama.service",
@@ -144,6 +154,7 @@
     }
   },
   "vision_models": [
+    "qwen4-35b",
     "fara1.5",
     "qwen3.8-uncensored",
     "inkling-2-mini-uncensored"
@@ -152,7 +163,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-12-01T00:34:15.373061+00:00",
+  "updated_at": "2026-12-06T04:56:03.424675+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
