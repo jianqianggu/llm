@@ -69,7 +69,7 @@
         <div style="background:#0b1120;border:1px solid #1e293b;border-radius:0.5rem;padding:1.25rem;margin:1rem 0">
             <h2 style="font-size:1.05rem;margin-bottom:0.4rem">Test Chat <span class="badge" style="background:rgba(56,189,248,.15);color:var(--accent);border:1px solid var(--accent)">qwen4-35b</span></h2>
             <p style="color:var(--muted);font-size:0.8rem;margin-bottom:0.75rem;line-height:1.4">
-                Interactive web test for the standby local model (Qwen4-35B-A3B • UD-IQ4_XS • llama.cpp b13024 • 128K context • engram table lazy-read from NVMe).
+                Interactive web test for the standby local model (Qwen4-35B-A3B • UD-IQ4_XS • llama.cpp b13024 • 256K context • engram table lazy-read from NVMe).
                 API key is kept strictly in browser session memory and never persisted to localStorage or external trackers.
                 Retrieve your existing key from <code>~/.config/litellm/config.yaml</code> or server environment.
             </p>
@@ -99,7 +99,7 @@
         <div class="model-list">
             <div class="model-item">
                 <strong id="m-qwen4">qwen4-35b</strong>
-                <span>Qwen4 35B MoE (3B active) + 20.5B engram • UD-IQ4_XS • 128K context (131072) • engram table on SSD • 71.2 tok/s decode • 3083.1 tok/s prefill (4.4K-tok) <span class="tag tag-vision">vision</span> <span class="tag tag-local">llama.cpp b13024</span><span class="tag" style="background:#0c4a6e;color:#7dd3fc">standby</span><span class="tag" style="background:#14532d;color:#86efac">qualified 71.2 tok/s</span></span>
+                <span>Qwen4 35B MoE (3B active) + 20.5B engram • UD-IQ4_XS • 256K context (262144) • engram table on SSD • 71.2 tok/s decode • 3083.1 tok/s prefill (4.4K-tok) <span class="tag tag-vision">vision</span> <span class="tag tag-local">llama.cpp b13024</span><span class="tag" style="background:#0c4a6e;color:#7dd3fc">standby</span><span class="tag" style="background:#14532d;color:#86efac">qualified 71.2 tok/s</span></span>
                 <button class="copy-btn" onclick="copyModel('qwen4-35b')">Copy</button>
             </div>
             <div class="model-item">
@@ -236,7 +236,7 @@
             † <strong>Strata workload:</strong> 3 matched runs of fresh 4210-token prompts and 128 generated tokens each on HIP ROCm 7.2.1 (5 pool workers, MMQ enabled, reused 0). Decode runs: 36.8, 56.1, 62.4 tok/s &rarr; median 56.1 tok/s. Native 128K context (131072 max, not native 262144) verified with 107,827 tokens (82.3%) marker retrieval in 87.79s; context overflow (131,572 tokens) cleanly returns HTTP 400.
         </p>
         <p class="footnote">
-            &Dagger;&Dagger; <strong>qwen4-35b workload (2026-12-06):</strong> UD-IQ4_XS, 128K context, q8_0 KV, engram table lazy-read from NVMe. Decode is the median of 2 runs of 512 generated tokens (70.8, 71.5 tok/s); prefill is one fresh 4392-token prompt. Switch-ready is model load to server ready. Resident RAM after load: 1.4 GB (the 11.5 GB engram table stays on SSD); VRAM 22.9 / 24.0 GiB.
+            &Dagger;&Dagger; <strong>qwen4-35b workload (2026-12-06):</strong> UD-IQ4_XS, q8_0 KV, engram table lazy-read from NVMe. Decode is the median of 2 runs of 512 generated tokens (70.8, 71.5 tok/s); prefill is one fresh 4392-token prompt. Switch-ready is model load to server ready. Resident RAM after load: 1.4 GB (the 11.5 GB engram table stays on SSD). <strong>256K context:</strong> served at 262,144 tokens with the vision projector on CPU (<code>--no-mmproj-offload</code>) to make room for the KV cache; VRAM ~23.9 / 24.0 GiB under full load. A 251,456-token needle-in-a-haystack prompt was answered correctly (prefill 246.9 s at 1018.4 tok/s, decode 32.5 tok/s at that depth); short-context decode is unchanged at ~70 tok/s. Full-length prompts exceed Cloudflare Quick Tunnel timeouts; use LAN or Tailscale.
         </p>
         <p class="footnote">
             ‡ <strong>LAN TTFT &amp; Streaming:</strong> Real LAN backend SSE first-content TTFT: 4226 prompt tokens in 4.65s (engine prefill 4.60s); 8846 prompt tokens in 8.46s (engine prefill 8.41s). Cloudflare Quick Tunnel remains non-streaming (<code>stream: false</code>).
