@@ -99,7 +99,7 @@
         <div class="model-list">
             <div class="model-item">
                 <strong id="m-qwen4">qwen4-35b</strong>
-                <span>Qwen4 35B MoE (3B active) + 20.5B engram • UD-IQ4_XS • 128K context (131072) • engram table on SSD <span class="tag tag-vision">vision</span> <span class="tag tag-local">llama.cpp b13024</span><span class="tag" style="background:#0c4a6e;color:#7dd3fc">standby</span><span class="tag" style="background:#1e293b;color:#94a3b8">benchmark pending</span></span>
+                <span>Qwen4 35B MoE (3B active) + 20.5B engram • UD-IQ4_XS • 128K context (131072) • engram table on SSD • 71.2 tok/s decode • 3083.1 tok/s prefill (4.4K-tok) <span class="tag tag-vision">vision</span> <span class="tag tag-local">llama.cpp b13024</span><span class="tag" style="background:#0c4a6e;color:#7dd3fc">standby</span><span class="tag" style="background:#14532d;color:#86efac">qualified 71.2 tok/s</span></span>
                 <button class="copy-btn" onclick="copyModel('qwen4-35b')">Copy</button>
             </div>
             <div class="model-item">
@@ -147,7 +147,7 @@
         <!-- Verified Benchmarks Table -->
         <h3>Verified Benchmarks (Local Chat Models)</h3>
         <p style="color:var(--muted);font-size:0.75rem;margin-bottom:0.5rem">
-            Qualification gate: strictly &gt;20 generated tokens/second (factual static runs on RX 7900 XTX; Inkling 2 Mini verified 2026-12-01 on llama.cpp b12858). Switch-ready measures managed backend activation time from cold stop. All 7 previously benchmarked local chat models qualified; qwen4-35b (added 2026-12-06) is pending its first benchmark run. Strata (qwen3.8-flash-next) is paused while host RAM is reserved for the SPT server.
+            Qualification gate: strictly &gt;20 generated tokens/second (factual static runs on RX 7900 XTX; Inkling 2 Mini verified 2026-12-01 on llama.cpp b12858). Switch-ready measures managed backend activation time from cold stop. All 8 local chat models qualified (qwen4-35b verified 2026-12-06 on llama.cpp b13024). Strata (qwen3.8-flash-next) is paused while host RAM is reserved for the SPT server.
         </p>
         <div style="overflow-x:auto">
             <table class="bench-table">
@@ -165,10 +165,10 @@
                     <tr>
                         <td style="color:var(--accent)">qwen4-35b</td>
                         <td>35B MoE + engram on SSD (llama.cpp b13024)</td>
-                        <td>&mdash;</td>
-                        <td>&mdash;</td>
-                        <td>&mdash;</td>
-                        <td><span class="badge badge-unk">Pending</span></td>
+                        <td style="color:#22c55e;font-weight:600">71.15 tok/s</td>
+                        <td>3083.1 tok/s (4.4K-tok)&Dagger;&Dagger;</td>
+                        <td>10.6 s</td>
+                        <td><span class="badge badge-live">Qualified</span></td>
                     </tr>
                     <tr>
                         <td style="color:var(--accent)">qwen3.5-4b</td>
@@ -234,6 +234,9 @@
         </p>
         <p class="footnote">
             † <strong>Strata workload:</strong> 3 matched runs of fresh 4210-token prompts and 128 generated tokens each on HIP ROCm 7.2.1 (5 pool workers, MMQ enabled, reused 0). Decode runs: 36.8, 56.1, 62.4 tok/s &rarr; median 56.1 tok/s. Native 128K context (131072 max, not native 262144) verified with 107,827 tokens (82.3%) marker retrieval in 87.79s; context overflow (131,572 tokens) cleanly returns HTTP 400.
+        </p>
+        <p class="footnote">
+            &Dagger;&Dagger; <strong>qwen4-35b workload (2026-12-06):</strong> UD-IQ4_XS, 128K context, q8_0 KV, engram table lazy-read from NVMe. Decode is the median of 2 runs of 512 generated tokens (70.8, 71.5 tok/s); prefill is one fresh 4392-token prompt. Switch-ready is model load to server ready. Resident RAM after load: 1.4 GB (the 11.5 GB engram table stays on SSD); VRAM 22.9 / 24.0 GiB.
         </p>
         <p class="footnote">
             ‡ <strong>LAN TTFT &amp; Streaming:</strong> Real LAN backend SSE first-content TTFT: 4226 prompt tokens in 4.65s (engine prefill 4.60s); 8846 prompt tokens in 8.46s (engine prefill 8.41s). Cloudflare Quick Tunnel remains non-streaming (<code>stream: false</code>).
@@ -539,7 +542,9 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
             messages: [{ role: 'user', content: prompt }],
             stream: false,
             max_tokens: 512,
-            reasoning_effort: 'none'
+            reasoning_effort: 'none',
+            // qwen4-35b is a thinking model; without this the 512-token budget goes to reasoning
+            chat_template_kwargs: { enable_thinking: false }
           }),
           signal: currentChatController.signal
         });
