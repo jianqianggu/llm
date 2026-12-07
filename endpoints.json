@@ -9,14 +9,6 @@
     "grok-4.7-xhigh": "openai/grok-4.7-xhigh",
     "grok-4.7": "openai/grok-4.7-xhigh",
     "composer2.5": "openai/composer-2.5",
-    "gpt-5.6-luna-xhigh": "openai/gpt-5.6-luna-xhigh",
-    "gpt-5.6-sol-xhigh": "openai/gpt-5.6-sol-xhigh",
-    "glm-5.2-max": "openai/glm-5.2-max",
-    "glm-5.3": "openai/glm-5.3",
-    "glm-5.3-flash": "openai/glm-5.3-flash",
-    "cursor-claude-opus-5-5-xhigh": "openai/claude-opus-5-5-xhigh",
-    "cursor-claude-opus-5-5": "openai/claude-opus-5-5-high",
-    "kimi-k3-high": "openai/kimi-k3-high",
     "qwen4-35b": "openai/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
     "fara1.5": "openai/Fara1.5-27B-Q4_K_M.gguf",
     "qwen3.8-flash-next": "openai/qwen3.8-flash-next",
@@ -175,18 +167,10 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-12-07T00:41:16.440837+00:00",
+  "updated_at": "2026-12-07T00:51:12.370407+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
-    "cursor-claude-opus-5-5-xhigh",
-    "cursor-claude-opus-5-5",
-    "composer2.5",
-    "gpt-5.6-luna-xhigh",
-    "gpt-5.6-sol-xhigh",
-    "glm-5.3",
-    "glm-5.3-flash",
-    "glm-5.2-max",
-    "kimi-k3-high"
+    "composer2.5"
   ]
 }
