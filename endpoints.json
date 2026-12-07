@@ -74,7 +74,7 @@
       "role": "Embeddings (bge-small-en-v1.5-f16)"
     },
     "tunnel": {
-      "service": "ollama-cloudflare-tunnel.service",
+      "service": "offline-tunnel.service (named Cloudflare Tunnel: offline.sg/models, unsloth.offline.sg)",
       "backend": "http://localhost:8000"
     },
     "unsloth": {
@@ -175,7 +175,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-12-07T00:35:09.376611+00:00",
+  "updated_at": "2026-12-07T00:41:16.440837+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
