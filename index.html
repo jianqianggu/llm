@@ -242,20 +242,13 @@
             ‡ <strong>LAN TTFT &amp; Streaming:</strong> Real LAN backend SSE first-content TTFT: 4226 prompt tokens in 4.65s (engine prefill 4.60s); 8846 prompt tokens in 8.46s (engine prefill 8.41s). Streaming also works through <code>https://offline.sg/models/v1</code>; these timings are LAN only.
         </p>
 
-        <h3>Cursor / Advanced Models</h3>
+        <h3>Cursor Models</h3>
         <p style="color:var(--muted);font-size:0.75rem;margin-bottom:0.5rem">
-            Cursor CLI bridge routes (port 8765). Re-authenticated 2026-12-01 (Cursor Pro); live completions verified via LiteLLM on <code>grok-4.7-xhigh</code>, <code>composer2.5</code>, <code>glm-5.3</code>, and <code>glm-5.3-flash</code>.
+            Cursor CLI bridge routes (port 8765). Only Grok and Composer are available; Cursor no longer includes third-party models.
         </p>
         <div class="model-list">
-            <div class="model-item"><strong id="m-grok">grok-4.7-xhigh</strong><span>Grok 4.7 xHigh <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('grok-4.7-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-composer">composer2.5</strong><span>Composer 2.5 <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('composer2.5')">Copy</button></div>
-            <div class="model-item"><strong id="m-luna">gpt-5.6-luna-xhigh</strong><span>GPT 5.6 Luna <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('gpt-5.6-luna-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-sol">gpt-5.6-sol-xhigh</strong><span>GPT 5.6 Sol <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('gpt-5.6-sol-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-glm53">glm-5.3</strong><span>GLM 5.3 Normal (native glm-5p3) <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('glm-5.3')">Copy</button></div>
-            <div class="model-item"><strong id="m-glm53flash">glm-5.3-flash</strong><span>GLM 5.3 Flash (native glm-5p3-flash) <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-01</span></span><button class="copy-btn" onclick="copyModel('glm-5.3-flash')">Copy</button></div>
-            <div class="model-item"><strong id="m-glm">glm-5.2-max</strong><span>GLM 5.2 Max <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('glm-5.2-max')">Copy</button></div>
-            <div class="model-item"><strong id="m-cursor-opus">cursor-claude-opus-5-5-xhigh</strong><span>Claude Opus 5.5 xHigh <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('cursor-claude-opus-5-5-xhigh')">Copy</button></div>
-            <div class="model-item"><strong id="m-kimi">kimi-k3-high</strong><span>Kimi K3 High <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">active</span></span><button class="copy-btn" onclick="copyModel('kimi-k3-high')">Copy</button></div>
+            <div class="model-item"><strong id="m-grok">grok-4.7-xhigh</strong><span>Grok 4.7 xHigh <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-07</span></span><button class="copy-btn" onclick="copyModel('grok-4.7-xhigh')">Copy</button></div>
+            <div class="model-item"><strong id="m-composer">composer2.5</strong><span>Composer 2.5 <span class="tag tag-cursor">cursor</span><span class="tag" style="background:#14532d;color:#86efac">verified 2026-12-07</span></span><button class="copy-btn" onclick="copyModel('composer2.5')">Copy</button></div>
         </div>
 
         <h3>Whisper Audio</h3>
@@ -322,7 +315,7 @@ export OPENAI_API_KEY="&lt;your-litellm-api-key&gt;"</pre>
         <div class="arch"><strong>Strata Server (port 8090) — paused</strong><code>qwen3.8-flash-next</code> IQ3_S (128K context: 131072 tokens) via ROCm 7.2.1 / HIP (gfx1100); paused while host RAM is reserved for the SPT server</div>
         <div class="arch"><strong>llama-backend &amp; proxy (ports 8080/8081)</strong>Standalone llama.cpp (ROCm / HIP) for local GGUF models; standby <code>qwen4-35b</code> on b13024 with engram table lazy-read from NVMe (Qwen 4/3.8/3.6, Inkling 2 Mini, Fara 1.5)</div>
         <div class="arch"><strong>Ollama (port 11434)</strong>Embeddings only (<code>bge-small-en-v1.5-f16</code>)</div>
-        <div class="arch"><strong>cursor-api-proxy (port 8765)</strong>Cursor CLI → OpenAI-compatible API bridge (Grok, Composer, Luna, Sol, GLM, Kimi)</div>
+        <div class="arch"><strong>cursor-api-proxy (port 8765)</strong>Cursor CLI → OpenAI-compatible API bridge (Grok, Composer)</div>
         <div class="arch"><strong>Whisper Server (port 8001)</strong>Faster-Whisper large-v3-turbo + medium</div>
     </div>
 
