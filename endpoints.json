@@ -11,7 +11,6 @@
     "composer2.5": "openai/composer-2.5",
     "qwen4-35b": "openai/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
     "fara1.5": "openai/Fara1.5-27B-Q4_K_M.gguf",
-    "qwen3.8-flash-next": "openai/qwen3.8-flash-next",
     "qwen3.8-uncensored": "openai/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf",
     "inkling-2-mini-uncensored": "openai/Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf",
     "qwen3.6-35b": "openai/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
@@ -33,15 +32,6 @@
       "version": "1.95.0",
       "anthropic": "/v1/messages",
       "openai": "/v1/chat/completions"
-    },
-    "strata": {
-      "service": "strata-qwen38.service",
-      "port": 8090,
-      "backend": "HIP (ROCm 7.2.1 / gfx1100)",
-      "model": "Qwen3.8-Flash-Next-GSQ-RCO-GGUF (IQ3_S)",
-      "context_window": 131072,
-      "kv_cache": "int8",
-      "status": "paused (host RAM reserved for the SPT server; boot standby moved to llama.cpp)"
     },
     "llama_cpp": {
       "service": "llama-backend.service",
@@ -134,17 +124,6 @@
       "backend": "llama.cpp-b10107 ROCm/HIP",
       "measured_at": "2026-10-17T10:33:23.479350+00:00"
     },
-    "qwen3.8-flash-next": {
-      "decode_tok_s": 56.1,
-      "prefill_tok_s": 1115.2,
-      "ttft_4k_s": 4.6485,
-      "ttft_8k_s": 8.457799999999999,
-      "cold_load_s": 72.05,
-      "context_tokens": 131072,
-      "quant": "IQ3_S",
-      "backend": "Strata 0.1.40.3 HIP ROCm 7.2.1 gfx1100",
-      "measured_at": "2026-10-17T11:01:17.016633+00:00"
-    },
     "qwen4-35b": {
       "decode_tok_s": 71.15,
       "prefill_4k_tok_s": 3083.1,
@@ -167,7 +146,7 @@
     "whisper-1",
     "whisper-large-v3-turbo"
   ],
-  "updated_at": "2026-12-07T00:51:12.370407+00:00",
+  "updated_at": "2026-12-09T13:56:04.352267+00:00",
   "cursor_models": [
     "grok-4.7-xhigh",
     "grok-4.7",
